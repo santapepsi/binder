@@ -93,7 +93,7 @@ await run("desktop", { width: 1440, height: 900 }, async (page) => {
     const { table, scene } = window.binderApp;
     const right = table.slots.filter((slot) => slot.x > 0);
     await table.update(right[0].id, { x: 28.8, z: -9, rotation: 0.2 });
-    await table.update(right[1].id, { x: 28.2, z: -1, rotation: 0 });
+    await table.update(right[1].id, { x: 27.0, z: -1, rotation: 0 });
     await new Promise((resolve) => setTimeout(resolve, 300));
     return table.slots.map((slot) => scene.tableOnScreen(slot.x, slot.z));
   });
