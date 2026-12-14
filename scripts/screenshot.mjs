@@ -93,7 +93,7 @@ await run("desktop", { width: 1440, height: 900 }, async (page) => {
     const { table, scene } = window.binderApp;
     const right = table.slots.filter((slot) => slot.x > 0);
     await table.update(right[0].id, { x: 28.8, z: -9, rotation: 0.2 });
-    await table.update(right[1].id, { x: 27.0, z: -1, rotation: 0 });
+    await table.update(right[1].id, { x: 28.2, z: -1, rotation: 0 });
     await new Promise((resolve) => setTimeout(resolve, 300));
     return table.slots.map((slot) => scene.tableOnScreen(slot.x, slot.z));
   });
@@ -110,7 +110,7 @@ await run("desktop", { width: 1440, height: 900 }, async (page) => {
     await page.waitForTimeout(500);
   };
   // The camera frames the binder: use the spots that are on screen.
-  const visible = spots.map((spot, index) => ({ ...spot, index })).filter((spot) => spot.x > 430 && spot.x < 1425 && spot.y > 80 && spot.y < 800);
+  const visible = spots.map((spot, index) => ({ ...spot, index })).filter((spot) => spot.x > 430 && spot.x < 1435 && spot.y > 80 && spot.y < 800);
   if (visible.length < 2) throw new Error(`Only ${visible.length} table spots on screen: ${JSON.stringify(spots)}`);
   await place(visible[0].index, "Monster Reborn", false);
   await place(visible[1].index, "Mirror Force", true);
