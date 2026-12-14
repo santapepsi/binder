@@ -129,7 +129,14 @@ export async function startApp(root: HTMLElement) {
     navButton("last", "Last page", () => scene.last()),
     rightFocus
   );
-  stage.append(pager);
+  // Big arrows at the sides of the screen: turn the page without ever touching the cards.
+  const sideTurn = (side: "left" | "right", label: string, action: () => void) =>
+    h("button", { class: `side-turn ${side}`, "aria-label": t(label), title: t(label), onclick: action, text: side === "left" ? "‹" : "›" });
+  stage.append(
+    sideTurn("left", "Previous page", () => scene.previous()),
+    sideTurn("right", "Next page", () => scene.next()),
+    pager
+  );
 
   const detail = new DetailPanel(store, () => catalog, () => {
     scene.select(null);
