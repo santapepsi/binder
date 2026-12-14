@@ -1696,15 +1696,15 @@ input[type="file"] {
   z-index: 1;
   top: 50%;
   display: none;
-  width: 52px;
-  height: 140px;
-  margin-top: -70px;
+  width: 40px;
+  height: 110px;
+  margin-top: -55px;
   padding: 0 0 6px;
   border: 0;
   border-radius: 6px;
   background: rgba(20, 12, 9, 0.28);
   color: rgba(244, 232, 200, 0.55);
-  font-size: 46px;
+  font-size: 38px;
   line-height: 1;
   transition: background 0.15s, color 0.15s;
 }
