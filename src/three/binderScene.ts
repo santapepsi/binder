@@ -73,6 +73,8 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
 const SPREAD_HALF = PAGE_GAP + PAGE_W;
 /** Outer strip of a page (cm): clicking it turns the page instead of touching the card beside it. */
 const EDGE_TURN = 1.9;
+/** A mouse has to hold a card this long (ms) before it can be dragged; a quicker flick is a page swipe. */
+const GRAB_HOLD = 220;
 
 /** How far the wheel can zoom out, as a multiple of the binder framing. */
 const MAX_ZOOM = 1.5;
@@ -137,6 +139,8 @@ export class BinderScene {
     id: number;
     spot: TableSlot | null;
     edge: "left" | "right" | null;
+    /** The pointer moved before the hold time: this gesture is a swipe, never a card drag. */
+    flick: boolean;
   } | null = null;
   private dragging: BinderCard | null = null;
   private longPress = 0;
@@ -930,7 +934,7 @@ export class BinderScene {
     const spot = tablePoint ? this.table.slotAt(tablePoint.x, tablePoint.z) : null;
     const edge = spot ? null : pageEdge;
     this.longPressed = false;
-    this.down = { x: event.clientX, y: event.clientY, time: performance.now(), hit, type: event.pointerType, id: event.pointerId, spot, edge };
+    this.down = { x: event.clientX, y: event.clientY, time: performance.now(), hit, type: event.pointerType, id: event.pointerId, spot, edge, flick: false };
     if (spot && event.pointerType !== "mouse") {
       this.longPress = window.setTimeout(() => {
         navigator.vibrate?.(15);
@@ -977,9 +981,11 @@ export class BinderScene {
         if (down.type === "mouse" && moved > 6) this.startSlotDrag(down.spot, event.clientX, event.clientY);
         return;
       }
-      if (down.type === "mouse" && moved > 6 && down.hit && !this.busy) {
+      if (down.type === "mouse" && moved > 6 && down.hit && !this.busy && !down.flick) {
         const card = this.cards.get(down.hit.slot);
-        if (card) this.startDrag(card, event.clientX, event.clientY);
+        if (!card) return;
+        if (performance.now() - down.time >= GRAB_HOLD) this.startDrag(card, event.clientX, event.clientY);
+        else down.flick = true;
       }
       return;
     }

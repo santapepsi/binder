@@ -73,6 +73,7 @@ await run("desktop", { width: 1440, height: 900 }, async (page) => {
   // drag the card to another pocket
   await page.mouse.move(pocket.x, pocket.y);
   await page.mouse.down();
+  await page.waitForTimeout(300); // a card is picked up only after a short hold
   await page.mouse.move(pocket.x + 30, pocket.y + 40, { steps: 6 });
   await page.mouse.move(target.x, target.y, { steps: 12 });
   await page.waitForTimeout(300);
